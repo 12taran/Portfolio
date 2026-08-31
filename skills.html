@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Skills — Taranpreet Singh Batra</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+  :root{
+    --bg: #121417;
+    --bg-alt: #1B1E23;
+    --line: #2B2F36;
+    --ink: #ECEEF1;
+    --ink-soft: #9AA1AB;
+    --signal: #E3A21A;
+    --signal-bg: rgba(227,162,26,0.14);
+    --accent: #8B93FF;
+    --font-display: 'Newsreader', serif;
+    --font-body: 'IBM Plex Sans', system-ui, sans-serif;
+    --font-mono: 'IBM Plex Mono', monospace;
+  }
+
+  *{ margin:0; padding:0; box-sizing:border-box; }
+
+  html{ scroll-behavior:smooth; }
+
+  body{
+    font-family: var(--font-body);
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.55;
+  }
+
+  a{ color: inherit; }
+
+  .wrap{
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 0 32px;
+  }
+
+  /* ---------- Nav ---------- */
+  header{
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(18,20,23,0.86);
+    backdrop-filter: blur(6px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav-inner{
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 18px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .brand{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-mono);
+    font-size: 0.95rem;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+  }
+  .dot{
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--signal);
+    box-shadow: 0 0 0 3px var(--signal-bg);
+  }
+  nav.links{
+    display: flex;
+    gap: 28px;
+  }
+  nav.links a{
+    text-decoration: none;
+    font-size: 0.95rem;
+    color: var(--ink-soft);
+    padding-bottom: 2px;
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.2s ease, color 0.2s ease;
+  }
+  nav.links a:hover, nav.links a:focus-visible{
+    color: var(--ink);
+    border-bottom-color: var(--accent);
+  }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    padding: 88px 0 96px;
+    display: grid;
+    grid-template-columns: 1.25fr 0.9fr;
+    gap: 56px;
+    align-items: start;
+  }
+  .kicker{
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
+    color: var(--ink-soft);
+    margin-bottom: 18px;
+  }
+  h1.headline{
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: clamp(2.1rem, 4vw, 3.1rem);
+    line-height: 1.18;
+    letter-spacing: -0.01em;
+    max-width: 15ch;
+  }
+  h1.headline em{
+    font-style: italic;
+    color: var(--accent);
+  }
+  .hero-lede{
+    margin-top: 24px;
+    max-width: 46ch;
+    color: var(--ink-soft);
+    font-size: 1.05rem;
+  }
+  .hero-actions{
+    margin-top: 34px;
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .btn{
+    display: inline-block;
+    font-family: var(--font-body);
+    font-weight: 500;
+    font-size: 0.95rem;
+    padding: 12px 22px;
+    border-radius: 3px;
+    border: 1px solid var(--accent);
+    background: var(--accent);
+    color: #111219;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform 0.15s ease, background 0.15s ease;
+  }
+  .btn:hover{ background: #A2A9FF; }
+  .btn.ghost{
+    background: transparent;
+    color: var(--ink);
+    border-color: var(--line);
+  }
+  .btn.ghost:hover{ border-color: var(--ink-soft); }
+
+  .hero-side{
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+  }
+
+  .photo-frame{
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    overflow: hidden;
+    background: var(--bg-alt);
+    position: relative;
+  }
+  .photo-frame img{
+    width: 100%;
+    height: 340px;
+    object-fit: cover;
+    object-position: center 20%;
+    display: block;
+  }
+  .photo-tag{
+    position: absolute;
+    bottom: 12px;
+    left: 12px;
+    background: rgba(18,20,23,0.78);
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    padding: 5px 10px;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--ink-soft);
+    letter-spacing: 0.02em;
+  }
+
+  /* status panel */
+  .panel{
+    background: var(--bg-alt);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .panel-head{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--line);
+  }
+  .panel-head span{
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--ink-soft);
+  }
+  .panel-row{
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--line);
+  }
+  .panel-row:last-child{ border-bottom: none; }
+  .panel-label{
+    font-size: 0.88rem;
+    color: var(--ink-soft);
+  }
+  .panel-value{
+    font-family: var(--font-mono);
+    font-size: 0.92rem;
+    text-align: right;
+  }
+  .panel-value.live{
+    color: var(--signal);
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    justify-content: flex-end;
+  }
+  .pulse{
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--signal);
+    animation: pulse 2.4s ease-in-out infinite;
+  }
+  @keyframes pulse{
+    0%, 100%{ box-shadow: 0 0 0 0 rgba(227,162,26,0.35); }
+    50%{ box-shadow: 0 0 0 5px rgba(227,162,26,0); }
+  }
+  @media (prefers-reduced-motion: reduce){
+    .pulse{ animation: none; }
+    html{ scroll-behavior: auto; }
+  }
+
+  /* ---------- Sections ---------- */
+  section{ padding: 76px 0; border-top: 1px solid var(--line); }
+  h2.section-head{
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 1.9rem;
+    margin-bottom: 40px;
+  }
+
+  /* Skills spec sheet */
+  .spec{
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 0 32px;
+  }
+  .spec-row{ display: contents; }
+  .spec-cat{
+    padding: 20px 0;
+    color: var(--ink-soft);
+    font-size: 0.95rem;
+    border-top: 1px solid var(--line);
+  }
+  .spec-items{
+    padding: 20px 0;
+    border-top: 1px solid var(--line);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 12px;
+  }
+  .spec-row:first-child .spec-cat,
+  .spec-row:first-child .spec-items{ border-top: none; }
+  .chip{ font-size: 0.92rem; padding: 5px 0; }
+  .chip:not(:last-child)::after{
+    content: '';
+    display: inline-block;
+    width: 4px; height: 4px;
+    border-radius: 50%;
+    background: var(--line);
+    margin-left: 12px;
+    vertical-align: middle;
+  }
+
+  /* Experience ledger */
+  .role{
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 24px;
+    padding: 32px 0;
+    border-top: 1px solid var(--line);
+  }
+  .role:first-child{ border-top: none; padding-top: 0; }
+  .role-date{ font-family: var(--font-mono); font-size: 0.85rem; color: var(--ink-soft); white-space: nowrap; }
+  .role-title{ font-size: 1.15rem; font-weight: 600; }
+  .role-company{ color: var(--ink-soft); font-weight: 400; }
+  .role-loc{ font-family: var(--font-mono); font-size: 0.8rem; color: var(--ink-soft); margin-top: 4px; }
+  .role ul{ margin-top: 16px; list-style: none; }
+  .role li{
+    position: relative;
+    padding-left: 18px;
+    margin-bottom: 9px;
+    color: var(--ink-soft);
+    font-size: 0.96rem;
+    max-width: 62ch;
+  }
+  .role li::before{
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.55em;
+    width: 6px;
+    height: 1px;
+    background: var(--ink-soft);
+  }
+
+  /* Contact */
+  .contact-grid{ display: grid; grid-template-columns: 1fr 1.1fr; gap: 56px; }
+  .contact-list p{
+    display: flex;
+    gap: 14px;
+    padding: 12px 0;
+    border-top: 1px solid var(--line);
+    font-size: 0.98rem;
+  }
+  .contact-list p:first-child{ border-top: none; }
+  .contact-list .label{
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--ink-soft);
+    width: 84px;
+    flex-shrink: 0;
+    padding-top: 2px;
+  }
+  .contact-list a{ text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
+  .contact-list a:hover{ text-decoration-color: var(--accent); }
+
+  form{ display: flex; flex-direction: column; gap: 18px; }
+  .field label{
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--ink-soft);
+    margin-bottom: 6px;
+  }
+  .field input, .field textarea{
+    width: 100%;
+    background: var(--bg-alt);
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    padding: 11px 13px;
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    color: var(--ink);
+  }
+  .field input::placeholder, .field textarea::placeholder{ color: #6B7280; }
+  .field input:focus, .field textarea:focus{
+    outline: 2px solid var(--accent);
+    outline-offset: 1px;
+    border-color: var(--accent);
+  }
+  .field textarea{ min-height: 110px; resize: vertical; }
+
+  footer{
+    border-top: 1px solid var(--line);
+    padding: 28px 0;
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--ink-soft);
+  }
+
+  @media (max-width: 760px){
+    nav.links{ display: none; }
+    .hero{ grid-template-columns: 1fr; }
+    .photo-frame img{ height: 300px; }
+    .spec{ grid-template-columns: 1fr; }
+    .spec-cat{ padding-bottom: 8px; }
+    .spec-row:first-child .spec-items{ border-top: none; padding-top: 0; }
+    .role{ grid-template-columns: 1fr; gap: 8px; }
+    .contact-grid{ grid-template-columns: 1fr; }
+    footer{ flex-direction: column; gap: 6px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav-inner">
+    <div class="brand"><span class="dot"></span>TSB</div>
+    <nav class="links">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="skills.html" aria-current="page">Skills</a>
+      <a href="experience.html">Experience</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+<section id="skills">
+    <h2 class="section-head">Skills</h2>
+    <div class="spec">
+      <div class="spec-row">
+        <div class="spec-cat">Cloud &amp; containers</div>
+        <div class="spec-items">
+          <span class="chip">AWS &amp; GCP</span><span class="chip">Docker</span><span class="chip">Kubernetes</span>
+        </div>
+      </div>
+      <div class="spec-row">
+        <div class="spec-cat">Observability</div>
+        <div class="spec-items">
+          <span class="chip">Prometheus &amp; Grafana</span><span class="chip">Centralized logging</span><span class="chip">Incident management (RCA)</span>
+        </div>
+      </div>
+      <div class="spec-row">
+        <div class="spec-cat">Systems &amp; access</div>
+        <div class="spec-items">
+          <span class="chip">Linux &amp; shell scripting</span><span class="chip">Microsoft Intune / MDM</span><span class="chip">IT inventory management</span><span class="chip">Ticketing systems</span>
+        </div>
+      </div>
+      <div class="spec-row">
+        <div class="spec-cat">Data</div>
+        <div class="spec-items">
+          <span class="chip">PostgreSQL</span><span class="chip">MongoDB</span>
+        </div>
+      </div>
+    </div>
+  </section>
+  <footer>
+    <span>Taranpreet Singh Batra</span>
+    <span>Built and maintained in Mohali, IN</span>
+  </footer>
+</div>
+
+</body>
+</html>
